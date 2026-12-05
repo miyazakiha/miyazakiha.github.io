@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海角91.c.n.m 品牌官方网站 | 内容社区与创作者生态</title>
+<meta name="description" content="海角91.c.n.m 官方品牌站，聚焦原创内容社区、创作者扶持与会员体验，呈现原创图文、影像记录与社群文化的完整生态。">
+<meta name="keywords" content="海角91.c.n.m,原创内容社区,创作者扶持,影像记录,会员体验,内容生态">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="海角91.c.n.m 品牌官方网站">
+<meta property="og:description" content="海角91.c.n.m 原创内容社区与创作者生态，记录真实生活与创作表达。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --primary:#1f5f8b;
+    --primary-dark:#14415f;
+    --primary-light:#e8f1f7;
+    --accent:#e07a3f;
+    --accent-light:#fdf0e7;
+    --ink:#1c2833;
+    --ink-soft:#4a5a68;
+    --line:#d8e2ea;
+    --bg:#f7fafc;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 6px 22px rgba(20,65,95,.10);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--primary);text-decoration:none}
+  a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+  .wrap{width:min(92%,var(--maxw));margin-inline:auto}
+  .btn{
+    display:inline-block;border:0;cursor:pointer;font:inherit;font-size:.95rem;
+    padding:.7em 1.4em;border-radius:999px;background:var(--primary);color:#fff;
+    transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+  }
+  .btn:hover,.btn:focus-visible{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,65,95,.25);text-decoration:none;color:#fff}
+  .btn.ghost{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
+  .btn.ghost:hover{background:var(--primary-light);color:var(--primary-dark)}
+
+  /* 顶部导航 */
+  .site-header{
+    position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+  .logo{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.12rem;color:var(--primary-dark)}
+  .logo:hover{text-decoration:none;color:var(--primary-dark)}
+  .logo-mark{
+    width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--primary) 0%,#2f86bd 60%,var(--accent) 100%);
+    color:#fff;display:grid;place-items:center;font-size:.95rem;letter-spacing:.5px;
+  }
+  .nav-links{display:flex;align-items:center;gap:1.35rem;list-style:none}
+  .nav-links a{color:var(--ink-soft);font-size:.95rem;font-weight:500;position:relative;padding:.25rem 0}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+    background:var(--accent);transition:width .25s ease;
+  }
+  .nav-links a:hover::after,.nav-links a:focus-visible::after,.nav-links a.active::after{width:100%}
+  .nav-links a.active{color:var(--primary-dark);font-weight:600}
+  .nav-toggle{
+    display:none;background:transparent;border:1px solid var(--line);border-radius:10px;
+    padding:.45rem .7rem;font-size:1.2rem;line-height:1;color:var(--primary-dark);cursor:pointer;
+  }
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#0f3550 0%,#1f5f8b 55%,#2f86bd 100%);color:#fff;padding:clamp(3rem,7vw,6rem) 0 clamp(3.5rem,8vw,6.5rem)}
+  .hero::after{
+    content:"";position:absolute;inset:auto -10% -45% auto;width:60vw;height:60vw;max-width:620px;max-height:620px;
+    border-radius:50%;background:radial-gradient(circle,rgba(224,122,63,.35),transparent 65%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;position:relative;z-index:2}
+  .eyebrow{display:inline-block;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:.35em 1em;border-radius:999px;margin-bottom:1.1rem}
+  h1{font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.25;font-weight:800;letter-spacing:.01em;margin-bottom:1rem}
+  .hero p.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:#dbe9f3;max-width:34em;margin-bottom:1.6rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+  .hero-actions .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+  .hero-actions .btn.ghost:hover{background:rgba(255,255,255,.16);color:#fff}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem;max-width:30rem}
+  .hero-stats div strong{display:block;font-size:clamp(1.25rem,2.6vw,1.8rem);color:#fff;font-weight:800}
+  .hero-stats div span{font-size:.82rem;color:#b9d3e4;letter-spacing:.04em}
+  .hero-figure{border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.22)}
+  .hero-figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+  /* 通用 section */
+  section{padding:clamp(2.8rem,6vw,4.8rem) 0}
+  .sec-head{max-width:44rem;margin-bottom:2.2rem}
+  .sec-tag{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700;display:block;margin-bottom:.6rem}
+  h2{font-size:clamp(1.45rem,2.8vw,2.1rem);line-height:1.35;color:var(--primary-dark);font-weight:800;margin-bottom:.75rem}
+  h3{font-size:1.12rem;color:var(--primary-dark);font-weight:700;margin-bottom:.5rem}
+  .sec-head p{color:var(--ink-soft);font-size:1.02rem}
+
+  /* 品牌介绍 */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+  .about-text p{margin-bottom:1rem;color:var(--ink-soft)}
+  .about-text p:last-child{margin-bottom:0}
+  .about-figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .about-figure img{width:100%;aspect-ratio:5/4;object-fit:cover}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem}
+  .pillar{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.1rem;text-align:center}
+  .pillar i{display:block;width:42px;height:42px;margin:0 auto .7rem;border-radius:12px;background:var(--primary-light);color:var(--primary);display:grid;place-items:center;font-style:normal;font-weight:700}
+  .pillar strong{display:block;color:var(--primary-dark);font-size:.98rem;margin-bottom:.25rem}
+  .pillar span{font-size:.85rem;color:var(--ink-soft)}
+
+  /* 内容板块 */
+  .content-sec{background:#fff;border-block:1px solid var(--line)}
+  .filter-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+  .chip{
+    border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);
+    padding:.45em 1.1em;border-radius:999px;font-size:.9rem;cursor:pointer;font:inherit;
+    transition:all .2s ease;
+  }
+  .chip:hover{border-color:var(--primary);color:var(--primary)}
+  .chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+  .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#b9d0e0}
+  .card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .card-body{padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+  .card-meta{font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.06em}
+  .card h3{font-size:1.05rem}
+  .card p{font-size:.92rem;color:var(--ink-soft);flex:1}
+  .card-actions{display:flex;gap:.6rem;margin-top:.4rem;flex-wrap:wrap}
+  .mini-btn{
+    font:inherit;font-size:.82rem;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+    border-radius:999px;padding:.35em .85em;display:inline-flex;align-items:center;gap:.35em;transition:all .2s ease;
+  }
+  .mini-btn:hover{border-color:var(--primary);color:var(--primary)}
+  .mini-btn[data-on="true"]{background:var(--accent-light);border-color:var(--accent);color:#b85a24;font-weight:600}
+  .empty-tip{display:none;padding:2rem;text-align:center;color:var(--ink-soft);background:var(--card);border:1px dashed var(--line);border-radius:var(--radius)}
+
+  /* 创作者 */
+  .makers-sec{background:linear-gradient(180deg,#f7fafc 0%,#eef5fa 100%)}
+  .maker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem}
+  .maker{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.1rem;text-align:center;
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .maker:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .maker img{width:84px;height:84px;border-radius:50%;object-fit:cover;margin:0 auto .8rem;border:3px solid var(--primary-light)}
+  .maker strong{display:block;color:var(--primary-dark);font-size:1rem}
+  .maker span{display:block;font-size:.82rem;color:var(--ink-soft);margin-top:.15rem}
+  .maker .quote{font-size:.85rem;color:var(--ink-soft);margin-top:.7rem;border-top:1px dashed var(--line);padding-top:.7rem}
+
+  /* 数据与理念 */
+  .stats-sec{background:var(--primary-dark);color:#eaf3f9}
+  .stats-sec h2{color:#fff}
+  .stats-sec .sec-head p{color:#bdd5e5}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:1rem}
+  .stat-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:1.5rem 1.2rem}
+  .stat-box strong{display:block;font-size:clamp(1.5rem,3vw,2.1rem);color:#fff;font-weight:800;line-height:1.2}
+  .stat-box span{font-size:.88rem;color:#b9d3e4}
+  .stat-box p{font-size:.85rem;color:#9dbdd2;margin-top:.5rem}
+
+  /* FAQ */
+  .faq-list{display:flex;flex-direction:column;gap:.8rem;max-width:52rem;margin-inline:auto}
+  .faq-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;font:inherit;font-weight:600;color:var(--primary-dark);
+    background:transparent;border:0;cursor:pointer;padding:1.1rem 3.2rem 1.1rem 1.3rem;position:relative;font-size:1rem;
+  }
+  .faq-q::after{
+    content:"+";position:absolute;right:1.3rem;top:50%;transform:translateY(-50%);
+    font-size:1.4rem;color:var(--accent);line-height:1;transition:transform .25s ease;
+  }
+  .faq-q[aria-expanded="true"]::after{transform:translateY(-50%) rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease}
+  .faq-a p{padding:0 1.3rem 1.2rem;color:var(--ink-soft);font-size:.95rem}
+
+  /* 联系方式 / 订阅 */
+  .contact-sec{background:#fff;border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3.2rem)}
+  .contact-card{background:var(--primary-light);border-radius:var(--radius);padding:clamp(1.5rem,3vw,2.4rem)}
+  .contact-card h3{margin-bottom:.6rem}
+  .contact-card p{color:var(--ink-soft);font-size:.95rem;margin-bottom:1.2rem}
+  .field{display:flex;gap:.6rem;flex-wrap:wrap}
+  .field input{
+    flex:1 1 12rem;font:inherit;padding:.7em 1em;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);
+  }
+  .field input:focus{outline:2px solid var(--primary);outline-offset:1px}
+  .form-msg{font-size:.88rem;margin-top:.75rem;min-height:1.3em;color:var(--primary-dark);font-weight:600}
+  .steps{list-style:none;display:flex;flex-direction:column;gap:1rem}
+  .steps li{display:flex;gap:.9rem;align-items:flex-start}
+  .steps li b{
+    flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;
+    display:grid;place-items:center;font-size:.9rem;
+  }
+  .steps li div strong{display:block;color:var(--primary-dark)}
+  .steps li div span{font-size:.9rem;color:var(--ink-soft)}
+
+  /* 页脚 */
+  .site-footer{background:#0f2636;color:#b9cddc;padding:3rem 0 1.6rem;font-size:.92rem}
+  .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+  .site-footer h4{color:#fff;font-size:1rem;margin-bottom:.8rem;font-weight:700}
+  .site-footer ul{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+  .site-footer a{color:#b9cddc}
+  .site-footer a:hover{color:var(--accent)}
+  .footer-brand p{max-width:28rem;color:#9db6c8;margin-top:.7rem}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;font-size:.85rem;color:#8ba6ba}
+
+  /* 回到顶部 */
+  .to-top{
+    position:fixed;right:1.2rem;bottom:1.4rem;z-index:70;width:46px;height:46px;border-radius:50%;
+    border:0;background:var(--primary);color:#fff;font-size:1.15rem;cursor:pointer;box-shadow:0 8px 20px rgba(20,65,95,.3);
+    opacity:0;pointer-events:none;transform:translateY(10px);transition:all .28s ease;
+  }
+  .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  .to-top:hover{background:var(--accent)}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:1.8rem;transform:translate(-50%,20px);z-index:90;
+    background:var(--primary-dark);color:#fff;padding:.7em 1.3em;border-radius:999px;font-size:.9rem;
+    box-shadow:0 10px 28px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:all .3s ease;max-width:88vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* 响应式 */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:2rem}
+    .hero-figure{max-width:560px}
+    .card-grid{grid-template-columns:repeat(2,1fr)}
+    .maker-grid{grid-template-columns:repeat(2,1fr)}
+    .stat-grid{grid-template-columns:repeat(2,1fr)}
+    .about-grid{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:block}
+    .nav-links{
+      display:none;position:absolute;left:0;right:0;top:100%;background:#fff;
+      flex-direction:column;align-items:stretch;gap:0;padding:.5rem 0 1rem;
+      border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(20,65,95,.08);
+    }
+    .nav-links.open{display:flex}
+    .nav-links li{border-top:1px solid var(--line)}
+    .nav-links a{display:block;padding:.85rem 6%}
+    .nav-links a::after{display:none}
+    .site-header{position:sticky}
+    .nav-bar{position:relative}
+    .hero-stats{grid-template-columns:repeat(3,1fr);gap:.6rem}
+    .pillars{grid-template-columns:1fr}
+    .card-grid{grid-template-columns:1fr}
+    .maker-grid{grid-template-columns:1fr}
+    .stat-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr;gap:1.5rem}
+    .hero{padding-top:2.4rem}
+  }
+  @media (max-width:420px){
+    .hero-stats{grid-template-columns:1fr;max-width:none}
+    .hero-stats div{display:flex;align-items:baseline;gap:.6rem}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="海角91.c.n.m 首页">
+      <span class="logo-mark" aria-hidden="true">海角</span>
+      海角91.c.n.m
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">☰</button>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">品牌介绍</a></li>
+        <li><a href="#content">内容精选</a></li>
+        <li><a href="#makers">创作者</a></li>
+        <li><a href="#stats">生态数据</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">原创内容 · 社群文化 · 真实表达</span>
+        <h1 id="hero-title">海角91.c.n.m</h1>
+        <p class="lead">海角91.c.n.m 是一个以原创内容为核心的内容社区与创作者生态品牌。我们相信真实的生活片段值得被记录，也相信每一位创作者都应在被尊重、被看见的环境里持续表达。从图文随笔到影像记录，从个人专栏到主题策展，海角91.c.n.m 让内容回到内容本身。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#content">浏览内容精选</a>
+          <a class="btn ghost" href="#join">成为创作者</a>
+        </div>
+        <div class="hero-stats" aria-label="品牌概览数据">
+          <div><strong>18.6万+</strong><span>活跃创作者</span></div>
+          <div><strong>240万+</strong><span>原创作品</span></div>
+          <div><strong>32个</strong><span>主题策展栏目</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=70" alt="海角91.c.n.m 内容社区的山景封面图，象征创作与记录的开阔视野" width="900" height="675" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 品牌介绍 -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">About</span>
+        <h2 id="about-title">以内容为本，构建有温度的创作社区</h2>
+        <p>海角91.c.n.m 自成立之初就把“内容质量”与“创作者尊严”放在同等位置。我们不追逐短时的流量泡沫，而是用长期主义的运营方式，让每一篇认真写下的文字、每一段用心拍摄的影像，都能找到真正愿意阅读与共鸣的人。</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>在信息过载的时代，海角91.c.n.m 选择做减法。平台围绕“真实、原创、可持续”三个关键词建立内容标准：鼓励作者以第一视角讲述生活，记录城市与自然，分享阅读、影像与创作方法；同时通过编辑策展与标签体系，让内容在正确的语境中被推荐，而非被算法随意切割。</p>
+          <p>社区氛围是海角91.c.n.m 最看重的资产。我们建立了清晰的内容规范与友善的互动准则，让评论区回到讨论本身。无论是初入社区的新作者，还是已经形成个人风格的资深创作者，都能在这里获得稳定的反馈与成长路径。</p>
+          <p>面向未来，海角91.c.n.m 将持续投入创作者扶持计划、主题策展栏目与线下交流活动，把线上内容生态与真实的生活场景连接起来，让创作不只是发布，更是一种可持续的生活方式。</p>
+        </div>
+        <figure class="about-figure reveal">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=70" alt="创作者在海角91.c.n.m 社区中用笔记与咖啡记录灵感的场景" width="900" height="720" loading="lazy">
+        </figure>
+      </div>
+      <div class="pillars reveal">
+        <div class="pillar"><i aria-hidden="true">原</i><strong>原创优先</strong><span>以首发与原创作为内容推荐的核心权重</span></div>
+        <div class="pillar"><i aria-hidden="true">真</i><strong>真实表达</strong><span>鼓励第一视角记录，拒绝空洞与搬运</span></div>
+        <div class="pillar"><i aria-hidden="true">久</i><strong>长期陪伴</strong><span>稳定的扶持机制，让创作可持续</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 内容精选 -->
+  <section id="content" class="content-sec" aria-labelledby="content-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Featured</span>
+        <h2 id="content-title">内容精选：正在发生的创作现场</h2>
+        <p>从城市漫步到山野记录，从读书札记到影像实验，海角91.c.n.m 的栏目编辑每周挑选值得被看见的原创内容。你可以按主题筛选，也可以为自己喜欢的作品点赞或收藏，所有状态会即时反馈在你的浏览记录里。</p>
+      </div>
+      <div class="filter-row" role="group" aria-label="按主题筛选内容" id="filterRow">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="城市" aria-pressed="false">城市观察</button>
+        <button class="chip" data-filter="自然" aria-pressed="false">自然影像</button>
+        <button class="chip" data-filter="阅读" aria-pressed="false">阅读札记</button>
+        <button class="chip" data-filter="方法" aria-pressed="false">创作方法</button>
+      </div>
+
+      <div class="card-grid" id="cardGrid">
+        <article class="card" data-cat="城市">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=700&q=70" alt="城市清晨街道的图文记录，属于海角91.c.n.m 城市观察栏目" width="700" height="437" loading="lazy">
+          <div class="card-body">
+            <span class="card-meta">城市观察</span>
+            <h3>清晨六点的街道，藏着城市最安静的样子</h3>
+            <p>作者用连续三十天的步行记录，整理出一份关于城市苏醒时刻的观察笔记，涵盖光影、声音与行人节奏的细微变化。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="128">♡ 点赞 <em>128</em></button>
+              <button class="mini-btn save-btn" data-on="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="自然">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=70" alt="森林光影的自然影像作品，海角91.c.n.m 自然影像栏目精选" width="700" height="437" loading="lazy">
+          <div class="card-body">
+            <span class="card-meta">自然影像</span>
+            <h3>在森林里等一束光：一次慢节奏的影像练习</h3>
+            <p>这篇影像札记分享了作者如何在同一个地点反复拍摄，用耐心代替设备，记录季节更替带来的色调变化。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="96">♡ 点赞 <em>96</em></button>
+              <button class="mini-btn save-btn" data-on="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="阅读">
+          <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=700&q=70" alt="桌面上的书籍与笔记，海角91.c.n.m 阅读札记栏目配图" width="700" height="437" loading="lazy">
+          <div class="card-body">
+            <span class="card-meta">阅读札记</span>
+            <h3>重读一本书的三种方式：笔记、摘录与重写</h3>
+            <p>作者把阅读拆成三个层次，分享如何通过重写段落把书里的观点真正转化为自己的表达，适合长期阅读者参考。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="154">♡ 点赞 <em>154</em></button>
+              <button class="mini-btn save-btn" data-on="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="方法">
+          <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=700&q=70" alt="笔记本与手写创作方法笔记，海角91.c.n.m 创作方法栏目" width="700" height="437" loading="lazy">
+          <div class="card-body">
+            <span class="card-meta">创作方法</span>
+            <h3>从灵感到成稿：一套可复用的写作流程</h3>
+            <p>把选题、素材、结构、修订四个环节拆开，给出具体的时间分配建议，帮助作者减少拖延、稳定产出。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="203">♡ 点赞 <em>203</em></button>
+              <button class="mini-btn save-btn" data-on="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="城市">
+          <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=700&q=70" alt="夜色中的城市建筑群，海角91.c.n.m 城市观察栏目夜景作品" width="700" height="437" loading="lazy">
+          <div class="card-body">
+            <span class="card-meta">城市观察</span>
+            <h3>夜景拍摄手记：在霓虹与留白之间寻找平衡</h3>
+            <p>作者分享了夜景构图的取舍逻辑，强调不要把所有元素都塞进画面，留白往往比堆砌更能传达城市情绪。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="87">♡ 点赞 <em>87</em></button>
+              <button class="mini-btn save-btn" data-on="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="自然">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=700&q=70" alt="山间云海与晨雾的自然风光，海角91.c.n.m 自然影像作品" width="700" height="437" loading="lazy">
+          <div class="card-body">
+            <span class="card-meta">自然影像</span>
+            <h3>山野记录：一次三天两夜的徒步与拍摄</h3>
+            <p>完整的路线、装备与拍摄时间表，记录了作者如何在体力与光线之间做取舍，最终完成一组满意的自然影像。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="119">♡ 点赞 <em>119</em></button>
+              <button class="mini-btn save-btn" data-on="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">当前主题暂无内容，欢迎切换其他栏目，或前往创作者页面查看全部作品。</p>
+    </div>
+  </section>
+
+  <!-- 创作者 -->
+  <section id="makers" class="makers-sec" aria-labelledby="makers-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Creators</span>
+        <h2 id="makers-title">创作者生态：让坚持表达的人被看见</h2>
+        <p>海角91.c.n.m 的创作者来自不同城市与职业，他们的共同点是对内容保持耐心。以下为本期社区推荐的四位创作者，他们的栏目持续更新，也长期参与社区的内容共建。</p>
+      </div>
+      <div class="maker-grid reveal">
+        <div class="maker">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=70" alt="海角91.c.n.m 创作者林序的头像，专注城市观察写作" width="200" height="200" loading="lazy">
+          <strong>林序</strong>
+          <span>城市观察 · 更新 126 篇</span>
+          <p class="quote">“把熟悉的街道重新看一遍，就能找到新的选题。”</p>
+        </div>
+        <div class="maker">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=70" alt="海角91.c.n.m 创作者周野的头像，专注自然影像与徒步记录" width="200" height="200" loading="lazy">
+          <strong>周野</strong>
+          <span>自然影像 · 更新 89 篇</span>
+          <p class="quote">“设备不是关键，愿不愿意多等十分钟才是。”</p>
+        </div>
+        <div class="maker">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=70" alt="海角91.c.n.m 创作者苏南的头像，专注阅读札记与书评" width="200" height="200" loading="lazy">
+          <strong>苏南</strong>
+          <span>阅读札记 · 更新 174 篇</span>
+          <p class="quote">“读完不复述，等于没读；写完才算真正拥有。”</p>
+        </div>
+        <div class="maker">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=70" alt="海角91.c.n.m 创作者陈觉的头像，专注创作方法与写作流程" width="200" height="200" loading="lazy">
+          <strong>陈觉</strong>
+          <span>创作方法 · 更新 61 篇</span>
+          <p class="quote">“稳定产出不靠灵感，靠一套能重复执行的流程。”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 生态数据 -->
+  <section id="stats" class="stats-sec" aria-labelledby="stats-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Ecosystem</span>
+        <h2 id="stats-title">内容生态的长期指标</h2>
+        <p>相比短期的热度数字，海角91.c.n.m 更关注内容留存、创作者续写率与社区互动质量。以下数据按季度更新，用于公开呈现生态的健康程度。</p>
+      </div>
+      <div class="stat-grid reveal">
+        <div class="stat-box"><strong>68.4%</strong><span>创作者三月续写率</span><p>发布过三篇以上内容的作者中，三个月内继续更新的比例。</p></div>
+        <div class="stat-box"><strong>4.7 分钟</strong><span>单篇平均停留</span><p>读者在长图文作品中的平均阅读停留时长。</p></div>
+        <div class="stat-box"><strong>92%</strong><span>原创内容占比</span><p>经编辑抽检确认的首发原创内容占全部公开作品的比例。</p></div>
+        <div class="stat-box"><strong>32 个</strong><span>主题策展栏目</span><p>由编辑与社区共同维护的长期主题栏目数量。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-inline:auto;text-align:center">
+        <span class="sec-tag">FAQ</span>
+        <h2 id="faq-title">关于海角91.c.n.m 的常见问题</h2>
+        <p>这里整理了新作者与读者最常询问的四个问题，点击即可展开查看具体说明。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何在海角91.c.n.m 发布第一篇原创作品？</button>
+          <div class="faq-a"><p>完成账号注册后进入创作中心，选择图文或影像类型，填写标题、正文与封面即可提交。建议首发内容不少于六百字或六张图片，并添加准确的主题标签，编辑会根据内容质量安排栏目推荐。首次发布前可在草稿箱反复修改，确认无误后再公开。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">平台对原创内容的判定标准是什么？</button>
+          <div class="faq-a"><p>海角91.c.n.m 以“首发、可追溯、有个人表达”为原创判定核心。作品需由作者本人完成主要创作，引用他人素材需注明来源并控制比例。编辑会结合发布时间、内容相似度与作者历史记录综合判断，若判定为非原创，作品将不进入推荐池，但不会影响作者继续创作。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">创作者扶持计划包含哪些支持？</button>
+          <div class="faq-a"><p>扶持计划分为内容指导、流量支持与主题共创三部分。入选作者会获得编辑一对一的内容建议，作品在对应栏目获得稳定曝光，并有机会参与季度主题策展与线下交流活动。计划按季度开放申请，持续更新的作者会被优先考虑。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">社区对评论互动有哪些规范？</button>
+          <div class="faq-a"><p>我们鼓励围绕内容本身的讨论，包括补充信息、提出不同观点与分享个人经验。禁止人身攻击、广告导流与无关刷屏。评论区设有举报入口，举报后由社区运营团队在四十八小时内处理，处理结果会通过站内通知反馈给举报人。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 加入 / 订阅 -->
+  <section id="join" class="contact-sec" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Join</span>
+        <h2 id="join-title">加入海角91.c.n.m 的创作社区</h2>
+        <p>无论你是长期写作的作者、热爱记录的影像创作者，还是愿意认真阅读的读者，都可以在这里找到属于自己的位置。留下邮箱，我们会把每月的栏目精选与扶持计划开放通知发送给你。</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <h3>订阅月度内容简报</h3>
+          <p>每月一封，包含主题策展、创作者访谈与扶持计划开放时间，不发送营销广告，可随时退订。</p>
+          <form class="field" id="subForm" novalidate>
+            <label for="emailInput" style="position:absolute;left:-9999px">邮箱地址</label>
+            <input type="email" id="emailInput" name="email" placeholder="请输入你的邮箱地址" autocomplete="email" required>
+            <button class="btn" type="submit">订阅简报</button>
+          </form>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+          <button class="mini-btn" id="copyLink" type="button" style="margin-top:.6rem">⧉ 复制本页链接分享给朋友</button>
+        </div>
+        <div class="reveal">
+          <h3 style="margin-bottom:1rem">成为创作者的三步</h3>
+          <ol class="steps">
+            <li><b>1</b><div><strong>注册并完善主页</strong><span>填写创作方向与常驻城市，让读者更快了解你的内容定位。</span></div></li>
+            <li><b>2</b><div><strong>发布第一篇原创作品</strong><span>选择合适的栏目与标签，编辑会在三个工作日内给出内容建议。</span></div></li>
+            <li><b>3</b><div><strong>申请扶持计划</strong><span>持续更新后即可申请季度扶持，获得稳定曝光与主题共创机会。</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>海角91.c.n.m</h4>
+        <p>原创内容社区与创作者生态品牌，专注真实记录、长期表达与友善讨论。海角91.c.n.m 相信好的内容需要时间，也需要被认真对待的读者。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#about">品牌介绍</a></li>
+          <li><a href="#content">内容精选</a></li>
+          <li><a href="#makers">创作者生态</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>创作者服务</h4>
+        <ul>
+          <li><a href="#join">投稿与扶持计划</a></li>
+          <li><a href="#stats">生态数据公开</a></li>
+          <li><a href="#content">栏目策展说明</a></li>
+          <li><a href="#faq">社区互动规范</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 海角91.c.n.m 品牌官方网站</span>
+      <span>内容为本 · 真实表达 · 长期陪伴</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "海角91.c.n.m",
+  "description": "海角91.c.n.m 是原创内容社区与创作者生态品牌，聚焦图文记录、影像创作与主题策展。",
+  "foundingDate": "2019",
+  "url": "https://www.haijiao91cnm.example",
+  "sameAs": [],
+  "knowsAbout": ["原创内容社区", "创作者扶持", "影像记录", "主题策展"]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById("navToggle");
+  var navLinks = document.getElementById("navLinks");
+  if (navToggle && navLinks){
+    navToggle.addEventListener("click", function(){
+      var open = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      navToggle.textContent = open ? "✕" : "☰";
+    });
+    navLinks.addEventListener("click", function(e){
+      if (e.target.tagName === "A" && navLinks.classList.contains("open")){
+        navLinks.classList.remove("open");
+        navToggle.setAttribute("aria-expanded","false");
+        navToggle.textContent = "☰";
+      }
+    });
+  }
+
+  /* Toast */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2400);
+  }
+
+  /* 内容筛选 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#cardGrid .card"));
+  var emptyTip = document.getElementById("emptyTip");
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      var filter = chip.getAttribute("data-filter");
+      chips.forEach(function(c){
+        c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+      });
+      var visible = 0;
+      cards.forEach(function(card){
+        var match = (filter === "all" || card.getAttribute("data-cat") === filter);
+        card.style.display = match ? "" : "none";
+        if (match) visible++;
+      });
+      if (emptyTip) emptyTip.style.display = visible ? "none" : "block";
+      showToast(filter === "all" ? "已显示全部主题内容" : "已筛选：" + chip.textContent + "，共 " + visible + " 篇");
+    });
+  });
+
+  /* 点赞与收藏 */
+  document.querySelectorAll(".like-btn").forEach(function(btn){
+    btn.setAttribute("data-on","false");
+    btn.addEventListener("click", function(){
+      var em = btn.querySelector("em");
+      var base = parseInt(btn.getAttribute("data-count"), 10) || 0;
+      var on = btn.getAttribute("data-on") === "true";
+      var next = on ? base : base + 1;
+      btn.setAttribute("data-on", on ? "false" : "true");
+      if (em) em.textContent = next;
+      btn.innerHTML = (on ? "♡ 点赞 <em>" : "♥ 已赞 <em>") + next + "</em>";
+      showToast(on ? "已取消点赞" : "感谢你的点赞，内容已被更多人看见");
+    });
+  });
+
+  document.querySelectorAll(".save-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var on = btn.getAttribute("data-on") === "true";
+      btn.setAttribute("data-on", on ? "false" : "true");
+      btn.textContent = on ? "☆ 收藏" : "★ 已收藏";
+      showToast(on ? "已取消收藏" : "已加入收藏，可在浏览记录中查看");
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll(".faq-q").forEach(function(q){
+    q.addEventListener("click", function(){
+      var expanded = q.getAttribute("aria-expanded") === "true";
+      var panel = q.nextElementSibling;
+      q.setAttribute("aria-expanded", expanded ? "false" : "true");
+      if (panel){
+        panel.style.maxHeight = expanded ? "0px" : (panel.scrollHeight + 40) + "px";
+      }
+    });
+  });
+
+  /* 订阅表单 */
+  var subForm = document.getElementById("subForm");
+  var emailInput = document.getElementById("emailInput");
+  var formMsg = document.getElementById("formMsg");
+  if (subForm){
+    subForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var val = (emailInput.value || "").trim();
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+      if (!ok){
+        formMsg.textContent = "请输入有效的邮箱地址，例如 name@example.com";
+        formMsg.style.color = "#b8442a";
+        emailInput.focus();
+        return;
+      }
+      formMsg.textContent = "订阅成功，下月简报将发送至 " + val;
+      formMsg.style.color = "var(--primary-dark)";
+      emailInput.value = "";
+      showToast("订阅成功，感谢关注海角91.c.n.m");
+    });
+  }
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById("copyLink");
+  if (copyBtn){
+    copyBtn.addEventListener("click", function(){
+      var url = window.location.href;
+      function done(){
+        copyBtn.textContent = "✓ 已复制链接";
+        showToast("链接已复制，可以分享给朋友了");
+        setTimeout(function(){ copyBtn.textContent = "⧉ 复制本页链接分享给朋友"; }, 2200);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(function(){
+          showToast("复制失败，请手动复制地址栏链接");
+        });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = url; ta.style.position = "fixed"; ta.style.left = "-9999px";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); }
+        catch(err){ showToast("复制失败，请手动复制地址栏链接"); }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById("toTop");
+  if (toTop){
+    toTop.addEventListener("click", function(){
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    window.addEventListener("scroll", function(){
+      if (window.scrollY > 480) toTop.classList.add("show");
+      else toTop.classList.remove("show");
+    }, { passive: true });
+  }
+
+  /* 滚动进入动画 */
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* 导航高亮 */
+  var sections = ["about","content","makers","stats","faq","join"].map(function(id){
+    return document.getElementById(id);
+  }).filter(Boolean);
+  var navAnchors = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  if ("IntersectionObserver" in window && sections.length){
+    var secIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          navAnchors.forEach(function(a){
+            a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id);
+          });
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach(function(s){ secIo.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
